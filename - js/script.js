@@ -5,6 +5,7 @@
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
 
   /* 01. AUTOMATIC COPYRIGHT YEAR */
 
@@ -20,15 +21,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const header = document.querySelector(".header");
 
   function updateHeader() {
-
     if (!header) return;
 
-    if (window.scrollY > 40) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-
+    header.classList.toggle("scrolled", window.scrollY > 40);
   }
 
   window.addEventListener("scroll", updateHeader, {
@@ -41,60 +36,60 @@ document.addEventListener("DOMContentLoaded", function () {
   /* 03. MOBILE NAVIGATION */
 
   const menuButton = document.querySelector(".menu-toggle");
-
   const navigation = document.querySelector(".nav-links");
 
   function closeMenu() {
-
     if (!menuButton || !navigation) return;
 
     navigation.classList.remove("open");
 
     menuButton.setAttribute("aria-expanded", "false");
-
     menuButton.setAttribute("aria-label", "Open navigation");
 
     menuButton.textContent = "☰";
 
     document.body.classList.remove("menu-open");
+  }
 
+  function openMenu() {
+    if (!menuButton || !navigation) return;
+
+    navigation.classList.add("open");
+
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Close navigation");
+
+    menuButton.textContent = "✕";
+
+    document.body.classList.add("menu-open");
   }
 
   if (menuButton && navigation) {
 
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
+
     menuButton.addEventListener("click", function () {
 
-      const isOpen = navigation.classList.toggle("open");
+      const isOpen = navigation.classList.contains("open");
 
-      menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-
-      menuButton.textContent = isOpen ? "✕" : "☰";
-
-      document.body.classList.toggle("menu-open", isOpen);
-
-    });
-
-
-    /* Close navigation after selecting a page section */
-
-    navigation.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
+      if (isOpen) {
         closeMenu();
-      });
+      } else {
+        openMenu();
+      }
 
     });
 
+    /* Close menu after clicking a navigation link */
 
-    /* Close navigation with Escape */
+    navigation.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+      link.addEventListener("click", closeMenu);
+
+    });
+
+    /* Close menu with Escape key */
 
     document.addEventListener("keydown", function (event) {
 
@@ -104,8 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    /* Close navigation after clicking outside */
+    /* Close menu when clicking outside */
 
     document.addEventListener("click", function (event) {
 
@@ -114,6 +108,16 @@ document.addEventListener("DOMContentLoaded", function () {
         menuButton.contains(event.target);
 
       if (!clickedInside) {
+        closeMenu();
+      }
+
+    });
+
+    /* Close mobile menu when screen becomes desktop size */
+
+    window.addEventListener("resize", function () {
+
+      if (window.innerWidth > 760) {
         closeMenu();
       }
 
@@ -134,6 +138,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateActiveNavigation() {
 
+    if (!navLinks.length || !sections.length) return;
+
     let currentSection = "";
 
     const scrollPosition = window.scrollY + 160;
@@ -150,10 +156,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const target = link.getAttribute("href");
 
-      link.classList.toggle(
-        "active",
-        target === "#" + currentSection
-      );
+      const isActive = target === "#" + currentSection;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
 
     });
 
@@ -164,6 +175,8 @@ document.addEventListener("DOMContentLoaded", function () {
     updateActiveNavigation,
     { passive: true }
   );
+
+  window.addEventListener("load", updateActiveNavigation);
 
   updateActiveNavigation();
 
@@ -178,14 +191,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!targetId || targetId === "#") return;
 
-      const targetElement = document.querySelector(targetId);
+      let targetElement;
+
+      try {
+
+        targetElement = document.querySelector(targetId);
+
+      } catch (error) {
+
+        return;
+
+      }
 
       if (targetElement) {
 
         event.preventDefault();
 
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
         targetElement.scrollIntoView({
-          behavior: "smooth",
+          behavior: reduceMotion ? "auto" : "smooth",
           block: "start"
         });
 
@@ -199,6 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* 06. SCROLL REVEAL ANIMATIONS */
 
   const revealElements = document.querySelectorAll(
+
     ".section-heading, " +
     ".about-grid, " +
     ".capability-card, " +
@@ -207,6 +235,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ".process-card, " +
     ".quality-point, " +
     ".contact-inner"
+
   );
 
   const reduceMotion = window.matchMedia(
@@ -259,47 +288,249 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* 07. PRODUCT CARD INTERACTIONS */
+  /* 07. BUSINESS ENQUIRY FORM */
 
-  const productCards = document.querySelectorAll(
-    ".fabric-card, .composition-card"
+  const enquiryForm = document.getElementById(
+    "businessEnquiryForm"
   );
 
-  productCards.forEach(function (card) {
+  const whatsappButton = document.getElementById(
+    "whatsappEnquiry"
+  );
 
-    card.addEventListener("mouseenter", function () {
+  const formStatus = document.getElementById(
+    "formStatus"
+  );
 
-      card.classList.add("product-hover");
+  const businessEmail = "sales@ar-hosiery.com";
+
+  const businessWhatsApp = "918882957140";
+
+
+  /* Read form field values safely */
+
+  function getFormValue(form, fieldName) {
+
+    const field = form.elements.namedItem(fieldName);
+
+    return field && typeof field.value === "string"
+      ? field.value.trim()
+      : "";
+
+  }
+
+
+  /* Build enquiry message */
+
+  function buildEnquiryMessage(form) {
+
+    const fields = [
+
+      ["Name", getFormValue(form, "name")],
+
+      ["Company", getFormValue(form, "company")],
+
+      ["Phone", getFormValue(form, "phone")],
+
+      ["Email", getFormValue(form, "email")],
+
+      [
+        "Product category",
+        getFormValue(form, "product") ||
+        getFormValue(form, "productCategory")
+      ],
+
+      ["GSM", getFormValue(form, "gsm")],
+
+      ["Fabric width", getFormValue(form, "width")],
+
+      ["Quantity", getFormValue(form, "quantity")],
+
+      ["Colour", getFormValue(form, "colour")],
+
+      [
+        "Delivery location",
+        getFormValue(form, "deliveryLocation")
+      ],
+
+      ["Message", getFormValue(form, "message")]
+
+    ];
+
+    return fields
+
+      .filter(function (item) {
+        return item[1] !== "";
+      })
+
+      .map(function (item) {
+        return item[0] + ": " + item[1];
+      })
+
+      .join("\n");
+
+  }
+
+
+  /* Display form status */
+
+  function showFormStatus(message) {
+
+    if (formStatus) {
+
+      formStatus.textContent = message;
+
+      formStatus.setAttribute("role", "status");
+
+      formStatus.setAttribute("aria-live", "polite");
+
+    }
+
+  }
+
+
+  /* Validate form */
+
+  function isFormValid(form) {
+
+    if (!form.checkValidity()) {
+
+      form.reportValidity();
+
+      showFormStatus(
+        "Please complete the required fields before continuing."
+      );
+
+      return false;
+
+    }
+
+    return true;
+
+  }
+
+
+  /* 08. EMAIL ENQUIRY */
+
+  if (enquiryForm) {
+
+    enquiryForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!isFormValid(enquiryForm)) return;
+
+      const message = buildEnquiryMessage(enquiryForm);
+
+      const subject = "Business Enquiry - A.R. Hosiery";
+
+      if (!message) {
+
+        showFormStatus(
+          "Please enter your enquiry details."
+        );
+
+        return;
+
+      }
+
+      const mailtoUrl =
+
+        "mailto:" + businessEmail +
+
+        "?subject=" + encodeURIComponent(subject) +
+
+        "&body=" + encodeURIComponent(message);
+
+
+      showFormStatus(
+        "Your email application will open. Please review and send your enquiry."
+      );
+
+      window.location.href = mailtoUrl;
 
     });
 
-    card.addEventListener("mouseleave", function () {
+  }
 
-      card.classList.remove("product-hover");
+
+  /* 09. WHATSAPP ENQUIRY */
+
+  if (whatsappButton) {
+
+    whatsappButton.addEventListener("click", function () {
+
+      if (!enquiryForm) {
+
+        window.open(
+          "https://wa.me/" + businessWhatsApp,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+        return;
+
+      }
+
+      if (!isFormValid(enquiryForm)) return;
+
+      const message = buildEnquiryMessage(enquiryForm);
+
+      if (!message) {
+
+        showFormStatus(
+          "Please enter your enquiry details."
+        );
+
+        return;
+
+      }
+
+      const whatsappUrl =
+
+        "https://wa.me/" + businessWhatsApp +
+
+        "?text=" + encodeURIComponent(
+
+          "Hello A.R. Hosiery,\n\n" +
+
+          "I would like to enquire about your products.\n\n" +
+
+          message
+
+        );
+
+
+      window.open(
+        whatsappUrl,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      showFormStatus(
+        "WhatsApp has opened. Please review and send your enquiry."
+      );
 
     });
 
-  });
+  }
 
 
-  /* 08. CONTACT LINK VALIDATION */
+  /* 10. CONTACT LINK ATTRIBUTES */
 
-  const contactLinks = document.querySelectorAll(
+  document.querySelectorAll(
     'a[href^="mailto:"], a[href^="tel:"]'
-  );
-
-  contactLinks.forEach(function (link) {
+  ).forEach(function (link) {
 
     link.setAttribute("rel", "noopener");
 
   });
 
 
-  /* 09. WEBSITE INITIALIZATION */
+  /* 11. WEBSITE INITIALIZATION */
 
   console.log(
     "A.R. Hosiery | Corporate Website Initialized Successfully."
   );
 
 });
-
