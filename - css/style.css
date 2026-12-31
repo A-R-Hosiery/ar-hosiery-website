@@ -1076,3 +1076,121 @@ img {
 
 }
 
+/* =====================================================
+   18. FINAL POLISH, FORMS & ACCESSIBILITY
+===================================================== */
+
+/* Clear keyboard focus for accessible navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* Consistent form controls */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color var(--transition),
+              box-shadow var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(230, 138, 69, 0.12);
+  outline: none;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Contact address and map link */
+.contact-detail strong,
+.footer-column span {
+  line-height: 1.8;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--orange-light);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.map-link:hover {
+  color: var(--white);
+}
+
+/* Prevent long content from causing horizontal overflow */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+button,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Small-screen refinements */
+@media (max-width: 480px) {
+  .hero-panel {
+    padding: 23px;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .contact {
+    padding: 65px 0;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
