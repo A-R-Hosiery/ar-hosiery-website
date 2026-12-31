@@ -1,152 +1,1220 @@
 
-<!-- EXTENDED PRODUCT PORTFOLIO -->
+<!-- =====================================================
+     A.R. HOSIERY
+     PRODUCTS, PROCESSING & ENQUIRY PORTAL
+===================================================== -->
 
-<section class="section products" id="products">
+<section id="products" class="ar-products">
 
-<div class="container">
+<style>
 
-  <div class="section-heading">
-    <span class="eyebrow">OUR PRODUCT PORTFOLIO</span>
-    <h2>Comprehensive Knitted Fabric Solutions</h2>
+/* PRODUCT PORTAL DESIGN */
+
+.ar-products {
+  --ar-navy: #102d4a;
+  --ar-dark: #091d33;
+  --ar-orange: #e68a45;
+  --ar-light: #f4f7fa;
+  --ar-muted: #718094;
+  --ar-border: #e4eaf0;
+
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #25374b;
+  background: #fff;
+  padding: 90px 0;
+}
+
+.ar-products * {
+  box-sizing: border-box;
+}
+
+.ar-wrap {
+  width: 90%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.ar-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.ar-eyebrow {
+  color: var(--ar-orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.ar-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--ar-navy);
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.ar-heading p {
+  color: var(--ar-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ar-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 45px 0 24px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--ar-border);
+}
+
+.ar-group-heading h3 {
+  color: var(--ar-navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+}
+
+.ar-group-heading span {
+  color: var(--ar-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ar-composition-grid,
+.ar-fabric-grid,
+.ar-service-grid,
+.ar-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ar-composition-card {
+  min-height: 175px;
+  padding: 26px;
+  border-radius: 10px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(135deg,#123b60,#587b96);
+  transition: .3s;
+}
+
+.ar-composition-card:nth-child(2) {
+  background: linear-gradient(135deg,#263d52,#788b9b);
+}
+
+.ar-composition-card:nth-child(3) {
+  background: linear-gradient(135deg,#3c4e56,#8a6a58);
+}
+
+.ar-composition-card:hover,
+.ar-fabric-card:hover,
+.ar-service-card:hover {
+  transform: translateY(-5px);
+}
+
+.ar-composition-card small {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ar-composition-card h4 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  margin: 8px 0 3px;
+}
+
+.ar-composition-card p {
+  font-size: 12px;
+  color: #e3eaf0;
+}
+
+.ar-fabric-card,
+.ar-service-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--ar-border);
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.ar-fabric-card:hover,
+.ar-service-card:hover {
+  box-shadow: 0 12px 30px rgba(10,30,50,.09);
+}
+
+.ar-fabric-image {
+  height: 145px;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.16) 0 2px,
+      transparent 2px 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,.12) 0 2px,
+      transparent 2px 7px
+    ),
+    #49667d;
+}
+
+.ar-fabric-card:nth-child(3n+2) .ar-fabric-image {
+  background-color: #6a5556;
+}
+
+.ar-fabric-card:nth-child(3n) .ar-fabric-image {
+  background-color: #65776b;
+}
+
+.ar-fabric-info {
+  padding: 20px;
+}
+
+.ar-fabric-info h4 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--ar-navy);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.ar-fabric-info p {
+  font-size: 12px;
+  color: var(--ar-muted);
+  line-height: 1.7;
+}
+
+.ar-service-grid {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.ar-service-card {
+  padding: 23px;
+}
+
+.ar-service-card .number {
+  color: var(--ar-orange);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.ar-service-card h4 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--ar-navy);
+  font-size: 15px;
+  margin: 15px 0 8px;
+}
+
+.ar-service-card p {
+  font-size: 12px;
+  color: var(--ar-muted);
+  line-height: 1.7;
+}
+
+/* SPECIFICATIONS */
+
+.ar-spec-grid {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.ar-spec {
+  padding: 20px;
+  background: var(--ar-light);
+  border-radius: 8px;
+}
+
+.ar-spec strong {
+  display: block;
+  color: var(--ar-navy);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.ar-spec span {
+  font-size: 12px;
+  color: var(--ar-muted);
+}
+
+/* ENQUIRY SECTION */
+
+.ar-enquiry {
+  margin-top: 100px;
+  padding: 55px;
+  background: linear-gradient(125deg,#0a2038,#19496e);
+  border-radius: 15px;
+  color: white;
+}
+
+.ar-enquiry-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.ar-enquiry-header h2 {
+  color: white;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px,4vw,39px);
+  margin: 10px 0;
+}
+
+.ar-enquiry-header p {
+  color: #d1dfeb;
+  font-size: 13px;
+}
+
+.ar-form {
+  max-width: 950px;
+  margin: auto;
+}
+
+.ar-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ar-field.full {
+  grid-column: 1/-1;
+}
+
+.ar-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f0f4f8;
+}
+
+.ar-field input,
+.ar-field select,
+.ar-field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 6px;
+  outline: none;
+  background: rgba(255,255,255,.09);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.ar-field input::placeholder,
+.ar-field textarea::placeholder {
+  color: #b8c8d6;
+}
+
+.ar-field select option {
+  background: white;
+  color: #18334c;
+}
+
+.ar-field input:focus,
+.ar-field select:focus,
+.ar-field textarea:focus {
+  border-color: var(--ar-orange);
+  box-shadow: 0 0 0 3px rgba(230,138,69,.15);
+}
+
+.ar-field textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.ar-field input:focus-visible,
+.ar-field select:focus-visible,
+.ar-field textarea:focus-visible {
+  outline: 2px solid var(--ar-orange);
+  outline-offset: 2px;
+}
+
+.ar-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.ar-submit {
+  border: 0;
+  border-radius: 6px;
+  padding: 15px 25px;
+  background: var(--ar-orange);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.ar-submit:hover {
+  background: #cf7131;
+  transform: translateY(-2px);
+}
+
+.ar-whatsapp {
+  background: #168c59;
+}
+
+.ar-whatsapp:hover {
+  background: #10764a;
+}
+
+.ar-note {
+  font-size: 11px;
+  color: #c4d3e1;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.ar-contact-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  font-size: 12px;
+  color: #e1eaf2;
+}
+
+.ar-contact-details a {
+  color: white;
+}
+
+@media(max-width:850px) {
+  .ar-service-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ar-spec-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ar-enquiry {
+    padding: 35px 22px;
+  }
+}
+
+@media(max-width:600px) {
+  .ar-products {
+    padding: 65px 0;
+  }
+
+  .ar-wrap {
+    width: 92%;
+  }
+
+  .ar-composition-grid,
+  .ar-fabric-grid,
+  .ar-service-grid,
+  .ar-spec-grid,
+  .ar-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-field.full {
+    grid-column: auto;
+  }
+
+  .ar-group-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ar-enquiry {
+    margin-top: 65px;
+    padding: 30px 18px;
+  }
+
+  .ar-submit-row {
+    flex-direction: column;
+  }
+
+  .ar-submit {
+    width: 100%;
+  }
+
+  .ar-contact-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ar-products * {
+    transition: none !important;
+  }
+}
+
+</style>
+
+<div class="ar-wrap">
+
+  <!-- INTRODUCTION -->
+
+  <div class="ar-heading">
+
+    <span class="ar-eyebrow">A.R. HOSIERY / PRODUCT PORTFOLIO</span>
+
+    <h2>Complete Textile & Knitted Fabric Solutions</h2>
+
     <p>
-      Explore yarn compositions, knitted structures
-      and fabric categories for diverse textile applications.
+      Explore our yarn compositions, knitted fabric
+      constructions, dyeing, finishing and fabric
+      processing requirements.
     </p>
+
   </div>
 
-  <div class="product-group-title">
+  <!-- YARN COMPOSITIONS -->
+
+  <div class="ar-group-heading">
+
     <h3>01. Yarn Compositions</h3>
-    <span>RAW MATERIALS</span>
+
+    <span>RAW MATERIAL CATEGORIES</span>
+
   </div>
 
-  <div class="composition-grid">
+  <div class="ar-composition-grid">
 
-    <article class="composition-card">
-      <small>YARN CATEGORY</small>
+    <article class="ar-composition-card">
+      <small>01 / NATURAL FIBRE</small>
       <h4>100% Cotton</h4>
-      <p>Natural cotton yarn compositions.</p>
+      <p>Natural cotton yarn and cotton-based compositions.</p>
     </article>
 
-    <article class="composition-card">
-      <small>YARN CATEGORY</small>
+    <article class="ar-composition-card">
+      <small>02 / RECYCLED BLEND</small>
       <h4>Recycled PC</h4>
-      <p>Recycled polyester-cotton blends.</p>
+      <p>Recycled polyester and cotton blended compositions.</p>
     </article>
 
-    <article class="composition-card">
-      <small>YARN CATEGORY</small>
-      <h4>Polycotton</h4>
-      <p>Polyester and cotton blended yarns.</p>
+    <article class="ar-composition-card">
+      <small>03 / BLENDED YARN</small>
+      <h4>Polycotton (PC)</h4>
+      <p>Polyester-cotton yarn compositions.</p>
     </article>
 
   </div>
 
-  <div class="product-group-title">
+  <!-- FABRIC CONSTRUCTIONS -->
+
+  <div class="ar-group-heading">
+
     <h3>02. Knitted Fabric Constructions</h3>
+
     <span>FABRIC STRUCTURES</span>
+
   </div>
 
-  <div class="fabric-grid">
+  <div class="ar-fabric-grid">
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Single Jersey</h4>
-        <p>Versatile single-knit fabric construction.</p>
+        <p>Versatile single-knit construction for apparel.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Sinker</h4>
-        <p>Knitted fabric category for apparel applications.</p>
+        <p>Knitted fabric construction category.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>1/1 Plain Rib</h4>
         <p>Classic rib knitted construction.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>1/1 Lycra Rib</h4>
-        <p>Rib fabric incorporating elastane.</p>
+        <p>Rib construction with elastane.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>2/2 Rib</h4>
-        <p>Two-by-two rib construction.</p>
+        <p>Two-by-two rib knitted construction.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Interlock</h4>
         <p>Double-knit fabric construction.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Pique / Lacoste</h4>
         <p>Textured knitted fabric constructions.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Fleece</h4>
         <p>Two-thread and three-thread fleece categories.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Terry / French Terry</h4>
         <p>Loop-back knitted fabric constructions.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Waffle Knit</h4>
-        <p>Textured waffle-pattern fabric.</p>
+        <p>Textured waffle-pattern knitted fabric.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Thermal Knit</h4>
-        <p>Thermal fabric constructions.</p>
+        <p>Thermal knitted fabric constructions.</p>
       </div>
     </article>
 
-    <article class="fabric-card">
-      <div class="fabric-visual"></div>
-      <div class="fabric-info">
+    <article class="ar-fabric-card">
+      <div class="ar-fabric-image"></div>
+      <div class="ar-fabric-info">
         <h4>Jacquard & Mesh</h4>
-        <p>Patterned and open-structure knit fabrics.</p>
+        <p>Patterned and open-structure knitted fabrics.</p>
       </div>
     </article>
 
   </div>
 
+  <!-- DYEING -->
+
+  <div class="ar-group-heading">
+
+    <h3>03. Dyeing & Colour Processing</h3>
+
+    <span>FIBRE-SPECIFIC DYEING</span>
+
+  </div>
+
+  <div class="ar-service-grid">
+
+    <article class="ar-service-card">
+      <span class="number">01</span>
+      <h4>Cotton Dyeing</h4>
+      <p>Reactive and other suitable dyeing systems.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">02</span>
+      <h4>PC Fabric Dyeing</h4>
+      <p>Suitable disperse and reactive dyeing processes.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">03</span>
+      <h4>Polyester Dyeing</h4>
+      <p>Disperse dyeing for polyester-based fabrics.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">04</span>
+      <h4>Shade Development</h4>
+      <p>Lab dips, shade matching and colour coordination.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">05</span>
+      <h4>Recycled PC Processing</h4>
+      <p>Colour processing according to fibre composition.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">06</span>
+      <h4>Special Blends</h4>
+      <p>Suitable processing for blended yarn constructions.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">07</span>
+      <h4>Colour Fastness</h4>
+      <p>Colour fastness testing and quality coordination.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">08</span>
+      <h4>Bulk Dyeing</h4>
+      <p>Bulk processing coordination and shade approval.</p>
+    </article>
+
+  </div>
+
+  <!-- FINISHING -->
+
+  <div class="ar-group-heading">
+
+    <h3>04. Fabric Finishing & Treatments</h3>
+
+    <span>FINISHED FABRIC REQUIREMENTS</span>
+
+  </div>
+
+  <div class="ar-service-grid">
+
+    <article class="ar-service-card">
+      <span class="number">01</span>
+      <h4>Fabric Compacting</h4>
+      <p>Dimensional stability and shrinkage control.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">02</span>
+      <h4>Stentering</h4>
+      <p>Fabric width and heat-setting operations where suitable.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">03</span>
+      <h4>Softening</h4>
+      <p>Silicone and other suitable softening treatments.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">04</span>
+      <h4>Bio-Polishing</h4>
+      <p>Suitable enzymatic treatments for cotton fabrics.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">05</span>
+      <h4>Anti-Pilling</h4>
+      <p>Finishing treatments for surface appearance.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">06</span>
+      <h4>Heat Setting</h4>
+      <p>Suitable synthetic and elastane-blend fabrics.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">07</span>
+      <h4>Fabric Inspection</h4>
+      <p>Fabric quality, defects and shade inspection.</p>
+    </article>
+
+    <article class="ar-service-card">
+      <span class="number">08</span>
+      <h4>Final Packing</h4>
+      <p>Fabric folding, rolling and dispatch coordination.</p>
+    </article>
+
+  </div>
+
+  <!-- SPECIFICATIONS -->
+
+  <div class="ar-group-heading">
+
+    <h3>05. Fabric Specifications</h3>
+
+    <span>CUSTOMER REQUIREMENTS</span>
+
+  </div>
+
+  <div class="ar-spec-grid">
+
+    <div class="ar-spec">
+      <strong>GSM</strong>
+      <span>Fabric weight requirements</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Fabric Width</strong>
+      <span>Open width and tubular width</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Yarn Count</strong>
+      <span>Yarn count specifications</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Composition</strong>
+      <span>Cotton, PC and blends</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Colour</strong>
+      <span>Solid, custom and approved shades</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Quantity</strong>
+      <span>Order quantity and batch details</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Shrinkage</strong>
+      <span>Dimensional stability requirements</span>
+    </div>
+
+    <div class="ar-spec">
+      <strong>Finish</strong>
+      <span>Customer-specific finishing</span>
+    </div>
+
+  </div>
+
+  <!-- BUSINESS ENQUIRY FORM -->
+
+  <div class="ar-enquiry" id="ar-enquiry">
+
+    <div class="ar-enquiry-header">
+
+      <span class="ar-eyebrow">BUSINESS ENQUIRY</span>
+
+      <h2>Tell Us Your Fabric Requirements</h2>
+
+      <p>
+        Share your product specifications and our team
+        can receive your enquiry through email or WhatsApp.
+      </p>
+
+    </div>
+
+    <form class="ar-form" id="arBusinessForm">
+
+      <div class="ar-form-grid">
+
+        <div class="ar-field">
+
+          <label for="arName">Full Name *</label>
+
+          <input
+            id="arName"
+            name="name"
+            type="text"
+            placeholder="Enter your full name"
+            required
+            maxlength="100"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arCompany">Company Name *</label>
+
+          <input
+            id="arCompany"
+            name="company"
+            type="text"
+            placeholder="Your company name"
+            required
+            maxlength="120"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arPhone">Contact Number *</label>
+
+          <input
+            id="arPhone"
+            name="phone"
+            type="tel"
+            placeholder="Your contact number"
+            required
+            maxlength="25"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arEmail">Email Address *</label>
+
+          <input
+            id="arEmail"
+            name="email"
+            type="email"
+            placeholder="name@company.com"
+            required
+            maxlength="150"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arProduct">Product Category *</label>
+
+          <select id="arProduct" name="product" required>
+
+            <option value="">Select product</option>
+
+            <optgroup label="Yarn Compositions">
+              <option>Cotton</option>
+              <option>Recycled PC</option>
+              <option>Polycotton (PC)</option>
+            </optgroup>
+
+            <optgroup label="Knitted Fabrics">
+              <option>Single Jersey</option>
+              <option>Sinker</option>
+              <option>1/1 Plain Rib</option>
+              <option>1/1 Lycra Rib</option>
+              <option>2/2 Rib</option>
+              <option>Interlock</option>
+              <option>Pique / Lacoste</option>
+              <option>Fleece</option>
+              <option>French Terry</option>
+              <option>Waffle Knit</option>
+              <option>Thermal Knit</option>
+              <option>Jacquard</option>
+              <option>Mesh Knit</option>
+              <option>Other Fabric</option>
+            </optgroup>
+
+            <optgroup label="Processing">
+              <option>Cotton Dyeing</option>
+              <option>PC Dyeing</option>
+              <option>Polyester Dyeing</option>
+              <option>Shade Development</option>
+              <option>Fabric Finishing</option>
+              <option>Compacting</option>
+              <option>Softening</option>
+              <option>Other Processing</option>
+            </optgroup>
+
+          </select>
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arGSM">Required GSM</label>
+
+          <input
+            id="arGSM"
+            name="gsm"
+            type="number"
+            min="1"
+            max="2000"
+            placeholder="e.g. 180"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arWidth">Fabric Width</label>
+
+          <input
+            id="arWidth"
+            name="width"
+            type="text"
+            placeholder="e.g. 36 inches"
+            maxlength="50"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arQuantity">Required Quantity</label>
+
+          <input
+            id="arQuantity"
+            name="quantity"
+            type="text"
+            placeholder="e.g. 500 kg"
+            maxlength="70"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arColour">Required Colour</label>
+
+          <input
+            id="arColour"
+            name="colour"
+            type="text"
+            placeholder="e.g. Navy Blue"
+            maxlength="80"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arMarket">Delivery Location</label>
+
+          <input
+            id="arMarket"
+            name="location"
+            type="text"
+            placeholder="City / Country"
+            maxlength="100"
+          >
+
+        </div>
+
+        <div class="ar-field">
+
+          <label for="arService">Required Service</label>
+
+          <select id="arService" name="service">
+
+            <option value="">Select service</option>
+            <option>Yarn Procurement</option>
+            <option>Knitting</option>
+            <option>Dyeing</option>
+            <option>Finishing</option>
+            <option>Finished Fabric Supply</option>
+            <option>Complete Fabric Solution</option>
+            <option>Other</option>
+
+          </select>
+
+        </div>
+
+        <div class="ar-field full">
+
+          <label for="arMessage">Additional Requirements</label>
+
+          <textarea
+            id="arMessage"
+            name="message"
+            placeholder="Describe your fabric requirements, composition, construction, colour, delivery timeline and any other details..."
+            maxlength="2000"
+          ></textarea>
+
+        </div>
+
+      </div>
+
+      <div class="ar-submit-row">
+
+        <button type="submit" class="ar-submit">
+          Send Enquiry by Email →
+        </button>
+
+        <button type="button" id="arWhatsAppButton"
+          class="ar-submit ar-whatsapp">
+          Send Enquiry on WhatsApp
+        </button>
+
+      </div>
+
+      <p class="ar-note">
+        By submitting, you choose to open your email application
+        or WhatsApp with your enquiry details. Please review
+        the message before sending.
+      </p>
+
+    </form>
+
+    <!-- BUSINESS CONTACT INFORMATION -->
+
+    <div class="ar-contact-details">
+
+      <span>
+        Proprietor: Prince Thakur
+      </span>
+
+      <span>
+        Phone:
+        <a href="tel:+918882957140">
+          +91 8882957140
+        </a>
+      </span>
+
+      <span>
+        Email:
+        <a href="mailto:sales@ar-hosiery.com">
+          sales@ar-hosiery.com
+        </a>
+      </span>
+
+    </div>
+
+  </div>
+
 </div>
 
-</section>
+<!-- FORM JAVASCRIPT -->
 
+<script>
+
+(function () {
+
+  const form = document.getElementById("arBusinessForm");
+
+  const whatsappButton =
+    document.getElementById("arWhatsAppButton");
+
+  const businessEmail = "sales@ar-hosiery.com";
+
+  const whatsappNumber = "918882957140";
+
+  if (!form || !whatsappButton) return;
+
+  function getEnquiryMessage() {
+
+    const data = new FormData(form);
+
+    const fields = [
+      ["Customer Name", data.get("name")],
+      ["Company", data.get("company")],
+      ["Contact Number", data.get("phone")],
+      ["Email", data.get("email")],
+      ["Product Category", data.get("product")],
+      ["GSM", data.get("gsm")],
+      ["Fabric Width", data.get("width")],
+      ["Quantity", data.get("quantity")],
+      ["Colour", data.get("colour")],
+      ["Delivery Location", data.get("location")],
+      ["Required Service", data.get("service")],
+      ["Additional Requirements", data.get("message")]
+    ];
+
+    let message =
+      "NEW BUSINESS ENQUIRY - A.R. HOSIERY\n\n";
+
+    fields.forEach(function (field) {
+
+      const value = String(field[1] || "").trim();
+
+      if (value) {
+        message += field[0] + ": " + value + "\n";
+      }
+
+    });
+
+    message +=
+      "\nA.R. HOSIERY\n" +
+      "Proprietor: Prince Thakur\n" +
+      "Phone: +91 8882957140\n" +
+      "Email: sales@ar-hosiery.com";
+
+    return message;
+
+  }
+
+  function validateForm() {
+
+    if (!form.reportValidity()) {
+      return false;
+    }
+
+    const phone =
+      document.getElementById("arPhone").value.trim();
+
+    if (!/^[+0-9() .-]{7,25}$/.test(phone)) {
+
+      alert("Please enter a valid contact number.");
+
+      return false;
+
+    }
+
+    return true;
+
+  }
+
+  // EMAIL ENQUIRY
+
+  form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    if (!validateForm()) return;
+
+    const subject = encodeURIComponent(
+      "New Fabric Enquiry - A.R. Hosiery"
+    );
+
+    const body = encodeURIComponent(
+      getEnquiryMessage()
+    );
+
+    const emailURL =
+      "mailto:" + businessEmail +
+      "?subject=" + subject +
+      "&body=" + body;
+
+    window.location.href = emailURL;
+
+  });
+
+  // WHATSAPP ENQUIRY
+
+  whatsappButton.addEventListener("click", function () {
+
+    if (!validateForm()) return;
+
+    const message = encodeURIComponent(
+      getEnquiryMessage()
+    );
+
+    const whatsappURL =
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      message;
+
+    window.open(
+      whatsappURL,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  });
+
+})();
+
+</script>
+
+</section>
